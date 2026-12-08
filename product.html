@@ -20,13 +20,19 @@
     <header>
         <div class="container nav">
             <a class="logo" href="index.html">TECH<span>ZONE</span></a>
-            <nav class="navlinks">
-                <a class="" href="index.html">Головна</a>
-                <a class="" href="catalog.html">Каталог</a>
-                <a href="product.html">Товар дня</a>
-            </nav>
-            <a class="nav-cta" href="catalog.html">Переглянути товари</a>
-            <div class="menu">☰</div>
+            <button type="button" class="menu" aria-label="Відкрити меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-drawer" id="navDrawer">
+                <nav class="navlinks">
+                    <a class="" href="index.html">Головна</a>
+                    <a class="" href="catalog.html">Каталог</a>
+                    <a class="active" href="product.html">Товар дня</a>
+                </nav>
+                <a class="nav-cta" href="catalog.html">Переглянути товари</a>
+            </div>
         </div>
     </header>
 
@@ -125,5 +131,23 @@
             <span>Доставка · Оплата · Гарантія · Контакти</span>
         </div>
     </footer>
+  <script>
+    const menuBtn = document.querySelector('.menu');
+    const navDrawer = document.getElementById('navDrawer');
+    if (menuBtn && navDrawer) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = navDrawer.classList.toggle('is-open');
+        menuBtn.classList.toggle('is-open', isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      navDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navDrawer.classList.remove('is-open');
+          menuBtn.classList.remove('is-open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  </script>
 </body>
 </html>

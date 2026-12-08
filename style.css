@@ -190,8 +190,50 @@ header {
     filter: none;
 }
 
+.nav-drawer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    margin-left: 32px;
+}
+
+.nav-drawer .navlinks {
+    margin: 0 auto;
+}
+
 .menu {
     display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 6px;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.menu span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 999px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.menu.is-open span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu.is-open span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu.is-open span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
 }
 
 /* Головний екран (Hero) */
@@ -608,7 +650,7 @@ footer {
 }
 
 /* Адаптивність (ПК + телефон) */
-@media (max-width: 540px) {
+@media (max-width: 768px) {
     .container {
         width: min(100% - 28px, 1160px);
     }
@@ -622,28 +664,63 @@ footer {
     }
 
     .nav {
-        height: 60px;
-        gap: 10px;
+        height: 64px;
+        gap: 12px;
+        position: relative;
     }
 
     .logo {
-        font-size: 20px;
-        letter-spacing: 1px;
-    }
-
-    .navlinks {
-        gap: 12px;
-        font-size: 12px;
-    }
-
-    .nav-cta {
-        padding: 8px 11px;
-        font-size: 11px;
-        white-space: nowrap;
+        font-size: 22px;
+        letter-spacing: 1.2px;
     }
 
     .menu {
+        display: flex;
+    }
+
+    .nav-drawer {
         display: none;
+        position: absolute;
+        top: 100%;
+        left: -14px;
+        right: -14px;
+        margin-left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 18px 20px 22px;
+        background: rgba(8, 13, 24, 0.98);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-drawer.is-open {
+        display: flex;
+    }
+
+    .nav-drawer .navlinks {
+        margin: 0;
+        flex-direction: column;
+        gap: 0;
+        font-size: 16px;
+    }
+
+    .nav-drawer .navlinks a {
+        padding: 12px 4px;
+        border-bottom: 1px solid rgba(38, 54, 80, 0.6);
+    }
+
+    .nav-drawer .navlinks a:last-child {
+        border-bottom: 0;
+    }
+
+    .nav-cta {
+        width: 100%;
+        padding: 13px 16px;
+        font-size: 14px;
+        text-align: center;
+        white-space: nowrap;
     }
 
     .hero {
