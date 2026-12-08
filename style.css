@@ -531,87 +531,6 @@ footer {
     width: 35%;
 }
 
-/* Адаптивність */
-@media (max-width: 540px) {
-    .topbar .container {
-        flex-direction: column;
-        align-items: center;
-        gap: 4px;
-        text-align: center;
-    }
-
-    .container {
-        width: min(100% - 28px, 1160px);
-    }
-
-    
-
-    .nav {
-        height: 64px;
-    }
-
-    .hero h1 {
-        font-size: 39px;
-    }
-
-    .hero-photo {
-        height: 250px;
-    }
-
-    .stats {
-        gap: 18px;
-    }
-
-    .stat strong {
-        font-size: 19px;
-    }
-
-    .features,
-    .product-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .card img {
-        height: 230px;
-    }
-
-    section {
-        padding: 52px 0;
-    }
-
-    .section-head h2 {
-        font-size: 27px;
-    }
-
-    .banner {
-        display: block;
-        padding: 24px;
-    }
-
-    .banner .btn {
-        margin-top: 18px;
-    }
-
-    .main-product-image {
-        height: 270px;
-    }
-
-    .detail-panel {
-        padding: 20px;
-    }
-
-    .detail-panel h1 {
-        font-size: 26px;
-    }
-
-    .detail-price {
-        font-size: 28px;
-    }
-
-    .spec-list li {
-        font-size: 13px;
-    }
-}
 
 
 /* Блок характеристик: таблиця та переваги поруч */
@@ -688,8 +607,130 @@ footer {
     line-height: 1.5;
 }
 
-@media (max-width: 800px) {
+/* Адаптивність (ПК + телефон) */
+@media (max-width: 540px) {
+    .container {
+        width: min(100% - 28px, 1160px);
+    }
+
+    .topbar .container {
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        text-align: center;
+        font-size: 11px;
+    }
+
+    .nav {
+        height: 60px;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 20px;
+        letter-spacing: 1px;
+    }
+
+    .navlinks {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .nav-cta {
+        padding: 8px 11px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .menu {
+        display: none;
+    }
+
+    .hero {
+        padding: 36px 0 42px;
+    }
+
+    .hero-grid,
+    .product-detail,
     .spec-layout {
         grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        margin: 12px 0 16px;
+    }
+
+    .hero-photo {
+        height: 250px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .stats {
+        gap: 18px;
+        margin-top: 24px;
+    }
+
+    .stat strong {
+        font-size: 19px;
+    }
+
+    .features,
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 230px;
+    }
+
+    section {
+        padding: 48px 0;
+    }
+
+    .section-head {
+        display: block;
+    }
+
+    .section-head p {
+        margin-top: 8px;
+    }
+
+    .section-head h2 {
+        font-size: 27px;
+    }
+
+    .banner {
+        display: block;
+        padding: 24px;
+    }
+
+    .banner .btn {
+        margin-top: 18px;
+    }
+
+    .main-product-image {
+        height: 270px;
+    }
+
+    .detail-panel {
+        padding: 20px;
+    }
+
+    .detail-panel h1 {
+        font-size: 26px;
+    }
+
+    .detail-price {
+        font-size: 28px;
+    }
+
+    .spec-list li {
+        font-size: 13px;
     }
 }
