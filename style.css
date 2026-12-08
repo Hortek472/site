@@ -532,60 +532,19 @@ footer {
 }
 
 /* Адаптивність */
-@media (max-width: 800px) {
-    .navlinks {
-        display: none;
-    }
-
-    .menu {
-        display: block;
-        color: white;
-        font-size: 23px;
-    }
-
-    .nav-cta {
-        display: none;
-    }
-
-    .hero-grid,
-    .product-detail {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        padding: 48px 0;
-    }
-
-    .hero-photo {
-        height: 330px;
-    }
-
-    .features,
-    .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .main-product-image {
-        height: 380px;
-    }
-
-    .section-head {
-        display: block;
-    }
-
-    .section-head p {
-        margin-top: 10px;
-    }
-}
-
 @media (max-width: 540px) {
+    .topbar .container {
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        text-align: center;
+    }
+
     .container {
         width: min(100% - 28px, 1160px);
     }
 
-    .topbar .container span:last-child {
-        display: none;
-    }
+    
 
     .nav {
         height: 64px;
